@@ -3,5 +3,6 @@ dist/
 apps/*/dist/
 data/*.erofs
 data/webnextjs-bin/
+.impeccable/
 .DS_Store
 *.log
