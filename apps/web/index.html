@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <title>buildpack82 - Google Cloud Buildpacks in your browser</title>
+    <meta
+      name="description"
+      content="Build apps using Google Cloud Buildpacks in your browser."
+    />
+    <meta name="theme-color" content="#0e0f10" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f5f4f0" media="(prefers-color-scheme: light)" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23e6e6e3' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 5h6.5a3 3 0 0 1 0 6H4.5'/%3E%3Cpath d='M6.5 8.5 4 11l2.5 2.5'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&display=swap"
+    />
+    <script>
+      (function () {
+        var t = localStorage.getItem("lo0-theme");
+        if (!t) t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        document.documentElement.dataset.theme = t;
+        document.documentElement.style.colorScheme = t;
+      })();
+    </script>
+    <style>
+      :root, [data-theme="dark"] {
+        --bg: #0e0f10;
+        --surface: #131416;
+        --fg: #e6e6e3;
+        --dim: #9a9c9e;
+        --faint: #63666a;
+        --line: #232528;
+        --line-strong: #3a3d42;
+        --term-bg: #0c0d0e;
+        --term-fg: #e5e5e2;
+        --ok: #22c55e;
+        --warn: #f59e0b;
+        --bad: #ef4444;
+        --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      }
+      [data-theme="light"] {
+        --bg: #f5f4f0;
+        --surface: #eceae3;
+        --fg: #141516;
+        --dim: #57595c;
+        --faint: #84878b;
+        --line: #dcdad3;
+        --line-strong: #c2bfb6;
+        --term-bg: #0c0d0e;
+        --term-fg: #e5e5e2;
+      }
+      * { box-sizing: border-box; }
+      html, body {
+        background: var(--bg);
+        color: var(--fg);
+        font: 13.5px/1.65 var(--mono);
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        margin: 0;
+        padding: 0;
+      }
+      a {
+        color: inherit;
+        text-decoration: underline;
+        text-decoration-color: var(--line-strong);
+        text-underline-offset: 3px;
+      }
+      a:hover { text-decoration-color: var(--fg); }
+      code { font: 12.5px var(--mono); color: var(--fg); }
+      header {
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 20px 24px 0;
+        display: flex;
+        transition: max-width 220ms ease;
+      }
+      body.has-preview header,
+      body.has-preview main {
+        max-width: 1240px;
+      }
+      .brand {
+        letter-spacing: -0.02em;
+        color: var(--fg);
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-flex;
+      }
+      .brand svg { width: 16px; height: 16px; display: block; }
+      nav {
+        color: var(--dim);
+        align-items: center;
+        gap: 18px;
+        font-size: 12.5px;
+        display: flex;
+      }
+      nav a, nav button {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+        background: 0 0;
+        border: 0;
+        padding: 0;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+      }
+      nav a:hover, nav button:hover { color: var(--fg); }
+      #btn-theme svg { width: 15px; height: 15px; display: block; }
+      [data-theme="dark"] #btn-theme .icon-moon { display: none; }
+      [data-theme="light"] #btn-theme .icon-sun { display: none; }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 36px 24px 56px;
+        transition: max-width 220ms ease;
+      }
+      h1 {
+        letter-spacing: -0.02em;
+        margin: 0 0 6px;
+        font-size: 18px;
+        font-weight: 600;
+        line-height: 1.35;
+      }
+      .lead { color: var(--dim); margin: 0; }
+      .workspace {
+        margin-top: 24px;
+        display: flex;
+        gap: 16px;
+        align-items: stretch;
+      }
+      .frame {
+        flex: 1 1 0;
+        min-width: 0;
+        border: 1px solid var(--line);
+        background: var(--term-bg);
+        color: var(--term-fg);
+        border-radius: 12px;
+        flex-direction: column;
+        display: flex;
+        overflow: hidden;
+      }
+      .preview-frame {
+        display: none;
+        flex: 1 1 0;
+        min-width: 0;
+        border: 1px solid var(--line);
+        background: var(--term-bg);
+        color: var(--term-fg);
+        border-radius: 12px;
+        flex-direction: column;
+        overflow: hidden;
+      }
+      body.has-preview .preview-frame {
+        display: flex;
+      }
+      .preview-url-form {
+        display: flex;
+        align-items: center;
+        min-width: 0;
+        flex: 1;
+        background: #141618;
+        border: 1px solid #222528;
+        border-radius: 6px;
+        padding: 2px 8px;
+        height: 24px;
+        gap: 0;
+      }
+      .preview-origin {
+        color: #8d9196;
+        font-size: 11.5px;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      #preview-path {
+        flex: 1;
+        min-width: 40px;
+        background: transparent;
+        border: 0;
+        outline: 0;
+        color: #d4d4d4;
+        font: 11.5px var(--mono);
+        padding: 0;
+      }
+      .preview-body {
+        flex: 1;
+        min-height: 420px;
+        position: relative;
+        background: #ffffff;
+      }
+      #preview-iframe {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        background: transparent;
+      }
+      .preview-foot {
+        border-top: 1px solid #1a1c1e;
+        padding: 10px 14px 12px;
+        font-size: 12.5px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        min-height: 43px;
+      }
+      .preview-meta {
+        color: #8e9093;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        min-width: 0;
+      }
+      .preview-foot button {
+        font: inherit;
+        color: #d4d4d4;
+        cursor: pointer;
+        text-underline-offset: 3px;
+        background: 0 0;
+        border: 0;
+        padding: 0;
+        white-space: nowrap;
+        flex-shrink: 0;
+        text-decoration: underline #3a3d42;
+      }
+      .preview-foot button:before {
+        content: attr(data-mark) " ";
+        color: #666;
+        text-decoration: none;
+        display: inline-block;
+      }
+      .preview-foot button:hover:not(:disabled) {
+        color: #fff;
+        text-decoration-color: #fff;
+      }
+      .preview-foot button:hover:not(:disabled):before { color: var(--ok); }
+      .preview-foot button:disabled { opacity: 0.4; cursor: not-allowed; }
+      @media (width <= 920px) {
+        .workspace { flex-direction: column; }
+        .preview-body { min-height: 360px; }
+      }
+      .frame.dragover {
+        border-color: var(--ok);
+        box-shadow: 0 0 0 1px var(--ok);
+      }
+      .bar {
+        color: #8e9093;
+        user-select: none;
+        border-bottom: 1px solid #1d1f21;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        height: 40px;
+        padding: 0 14px;
+        font-size: 12px;
+        display: flex;
+      }
+      .bar-left, .bar-right {
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+        display: flex;
+      }
+      .dot {
+        background: #444;
+        border-radius: 50%;
+        flex-shrink: 0;
+        width: 7px;
+        height: 7px;
+      }
+      .dot[data-state="loading"] { background: var(--warn); }
+      .dot[data-state="ready"] { background: var(--ok); }
+      .dot[data-state="error"] { background: var(--bad); }
+      .bar-status {
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        color: #9a9c9e;
+        overflow: hidden;
+      }
+      .bar-btn {
+        font: inherit;
+        color: #8e9093;
+        cursor: pointer;
+        background: 0 0;
+        border: 0;
+        border-radius: 4px;
+        padding: 2px 5px;
+        font-size: 11.5px;
+        text-decoration: none;
+      }
+      .bar-btn:hover { color: #ededed; }
+      .screen-wrap {
+        background: var(--term-bg);
+        height: 420px;
+        position: relative;
+      }
+      @media (width <= 600px) {
+        header { padding: 16px 16px 0; }
+        main { padding: 28px 16px 56px; }
+        .screen-wrap { height: 320px; }
+      }
+      #idle-screen {
+        font: 13px/1.4 var(--mono);
+        color: #666;
+        white-space: pre-wrap;
+        word-break: break-word;
+        cursor: text;
+        z-index: 2;
+        background: var(--term-bg);
+        padding: 12px 14px;
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+      }
+      #idle-screen.hidden { display: none; }
+      #idle-screen .err { color: var(--bad); }
+      #xterm-mount {
+        opacity: 0;
+        pointer-events: none;
+        z-index: 1;
+        padding: 12px 14px;
+        position: absolute;
+        inset: 0;
+      }
+      #xterm-mount.active {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      #xterm-mount .xterm { height: 100%; }
+      #xterm-mount .xterm-viewport {
+        scrollbar-width: thin;
+        scrollbar-color: #2b2b2b transparent;
+      }
+      .actions {
+        border-top: 1px solid #1a1c1e;
+        flex-wrap: wrap;
+        gap: 10px 18px;
+        padding: 10px 14px 12px;
+        font-size: 12.5px;
+        display: flex;
+        min-height: 43px;
+      }
+      .actions button {
+        font: inherit;
+        color: #d4d4d4;
+        cursor: pointer;
+        text-underline-offset: 3px;
+        background: 0 0;
+        border: 0;
+        padding: 0;
+        text-decoration: underline #3a3d42;
+      }
+      .actions button:before {
+        content: attr(data-mark) " ";
+        color: #666;
+        text-decoration: none;
+        display: inline-block;
+      }
+      .actions button:hover:not(:disabled) {
+        color: #fff;
+        text-decoration-color: #fff;
+      }
+      .actions button:hover:not(:disabled):before { color: var(--ok); }
+      .actions button:disabled { opacity: 0.4; cursor: not-allowed; }
+      .summary {
+        color: var(--dim);
+        margin: 28px 0 0;
+        font-size: 13px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 4.8h6.8a3.2 3.2 0 0 1 0 6.4H4.2" />
+          <path d="M6.4 8.8 4 11.2l2.4 2.4" />
+        </svg>
+        <span>buildpack82</span>
+      </a>
+      <nav>
+        <a href="https://github.com/taeold/buildpacks/tree/feat/wasm-host-bridge" target="_blank" rel="noreferrer">buildpacks</a>
+        <button id="btn-reset" type="button">reset</button>
+        <button id="btn-theme" type="button" aria-label="Toggle theme" title="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+            <circle cx="8" cy="8" r="3" />
+            <path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13.2 9.8A5.5 5.5 0 0 1 6.2 2.8a5.5 5.5 0 1 0 7 7Z" />
+          </svg>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Build apps using Google Cloud Buildpacks in your browser.</h1>
+      <p class="lead">
+        Run <code>pack build</code>, <code>pack run</code>, <code>pack detect</code>, <code>pack inspect</code>, or <code>pack save</code>.
+      </p>
+
+      <div class="workspace">
+        <div class="frame" id="term-frame">
+          <div class="bar">
+            <div class="bar-left">
+              <span class="dot" id="status-dot" data-state="loading"></span>
+              <span class="bar-status" id="status-text">starting linux…</span>
+            </div>
+            <div class="bar-right">
+              <button id="btn-clear" class="bar-btn" type="button">clear</button>
+            </div>
+          </div>
+
+          <div class="screen-wrap">
+            <div id="idle-screen" tabindex="0" role="region" aria-label="Terminal"></div>
+            <div id="xterm-mount"></div>
+          </div>
+
+          <div class="actions" id="actions">
+            <button type="button" data-mark="▸" data-cmd="cd /work/go && pack build go-app:latest && pack run go-app:latest">go</button>
+            <button type="button" data-mark="▸" data-cmd="cd /work/vite && pack build vite-app:latest && pack run vite-app:latest">vite</button>
+            <button type="button" data-mark="▸" data-cmd="cd /work/hono && pack build hono-app:latest && pack run hono-app:latest">hono</button>
+            <button type="button" data-mark="▸" data-cmd="cd /work/express && pack build express-app:latest && pack run express-app:latest">express</button>
+            <button type="button" data-mark="▸" data-cmd="cd /work/fastapi && pack build fastapi-app:latest && pack run fastapi-app:latest">fastapi</button>
+            <button type="button" data-mark="▸" data-cmd="cd /work/nextjs && pack detect">nextjs</button>
+            <button type="button" data-mark="+" id="btn-folder">open folder</button>
+          </div>
+          <input id="folder-input" type="file" webkitdirectory directory multiple style="display:none" />
+        </div>
+
+        <div class="preview-frame" id="preview-frame">
+          <div class="bar">
+            <div class="bar-left" style="flex:1">
+              <span class="dot" id="preview-dot" data-state="ready"></span>
+              <form class="preview-url-form" id="preview-form">
+                <span class="preview-origin">localhost:8080</span>
+                <input id="preview-path" type="text" value="/" spellcheck="false" autocomplete="off" aria-label="Preview path" />
+              </form>
+            </div>
+            <div class="bar-right">
+              <button id="btn-preview-reload" class="bar-btn" type="button" title="Reload preview">reload</button>
+              <button id="btn-preview-close" class="bar-btn" type="button" title="Stop container and close preview">stop</button>
+            </div>
+          </div>
+
+          <div class="preview-body">
+            <iframe id="preview-iframe" title="Container preview"></iframe>
+          </div>
+
+          <div class="preview-foot">
+            <span class="preview-meta" id="preview-meta"></span>
+            <button id="btn-preview-save" type="button" data-mark="▸">save oci</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="summary">
+        Powered by <a href="https://github.com/pithings/unkernel" target="_blank" rel="noreferrer">unkernel</a> and
+        <a href="https://github.com/taeold/buildpacks/tree/feat/wasm-host-bridge" target="_blank" rel="noreferrer">Google Cloud Buildpacks</a>.
+      </p>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

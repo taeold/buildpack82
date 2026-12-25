@@ -1,0 +1,243 @@
+{
+  "timestamp": "2026-12-25T16:00:18.540Z",
+  "hostNode": "v24.22.3",
+  "abVite": [
+    {
+      "label": "vite: upstream google.24 ARM64",
+      "sampleId": "vite",
+      "targetArch": "arm64",
+      "netMode": "none",
+      "ok": false,
+      "bootMs": 347,
+      "totalMs": 1664,
+      "analyzeMs": 129,
+      "detectMs": 4,
+      "buildMs": 0,
+      "exportMs": 0,
+      "layers": 0,
+      "compressedBytes": 0,
+      "buildpacks": [],
+      "wasiExecs": 0,
+      "wasiCached": 0,
+      "wasiBusyMs": 0,
+      "httpOk": false,
+      "httpStatus": null,
+      "httpSnippet": "",
+      "error": "creator exited with {\"type\":\"exit\",\"code\":1}"
+    },
+    {
+      "label": "vite: buildpack82 (WASI+order)",
+      "sampleId": "vite",
+      "targetArch": "arm64",
+      "netMode": "none",
+      "ok": true,
+      "bootMs": 214,
+      "totalMs": 17792,
+      "analyzeMs": 480,
+      "detectMs": 1184,
+      "buildMs": 10793,
+      "exportMs": 4439,
+      "layers": 10,
+      "compressedBytes": 62562150,
+      "buildpacks": [
+        "google.nodejs.runtime",
+        "google.nodejs.bun",
+        "google.utils.label-image"
+      ],
+      "wasiExecs": 5,
+      "wasiCached": 2,
+      "wasiBusyMs": 1465,
+      "httpOk": true,
+      "httpStatus": 200,
+      "httpSnippet": "<!doctype html> <html lang=\"en\"> <head> <meta charset=\"utf-8\" /> <title>Vite on buildpack82</title> "
+    }
+  ],
+  "examples": [
+    {
+      "label": "express (linux/arm64)",
+      "sampleId": "express",
+      "targetArch": "arm64",
+      "netMode": "none",
+      "ok": true,
+      "bootMs": 175,
+      "totalMs": 3367,
+      "analyzeMs": 412,
+      "detectMs": 867,
+      "buildMs": 951,
+      "exportMs": 485,
+      "layers": 10,
+      "compressedBytes": 50792046,
+      "buildpacks": [
+        "google.nodejs.runtime",
+        "google.nodejs.bun",
+        "google.utils.label-image"
+      ],
+      "wasiExecs": 4,
+      "wasiCached": 1,
+      "wasiBusyMs": 824,
+      "httpOk": true,
+      "httpStatus": 200,
+      "httpSnippet": "{\"message\":\"Hello from Express on buildpack82!\",\"runtime\":\"v22.14.0\",\"arch\":\"linux/arm64\"}"
+    },
+    {
+      "label": "hono (linux/arm64)",
+      "sampleId": "hono",
+      "targetArch": "arm64",
+      "netMode": "none",
+      "ok": true,
+      "bootMs": 184,
+      "totalMs": 4152,
+      "analyzeMs": 523,
+      "detectMs": 1157,
+      "buildMs": 1068,
+      "exportMs": 534,
+      "layers": 10,
+      "compressedBytes": 50425865,
+      "buildpacks": [
+        "google.nodejs.runtime",
+        "google.nodejs.bun",
+        "google.utils.label-image"
+      ],
+      "wasiExecs": 4,
+      "wasiCached": 1,
+      "wasiBusyMs": 995,
+      "httpOk": true,
+      "httpStatus": 200,
+      "httpSnippet": "{\"message\":\"Hello from Hono on buildpack82!\",\"runtime\":\"bun/1.2.15\"}"
+    },
+    {
+      "label": "fastapi (linux/arm64)",
+      "sampleId": "fastapi",
+      "targetArch": "arm64",
+      "netMode": "none",
+      "ok": true,
+      "bootMs": 346,
+      "totalMs": 34940,
+      "analyzeMs": 493,
+      "detectMs": 1739,
+      "buildMs": 28890,
+      "exportMs": 3116,
+      "layers": 8,
+      "compressedBytes": 33667466,
+      "buildpacks": [
+        "google.python.runtime",
+        "google.python.uv",
+        "google.config.entrypoint",
+        "google.utils.label-image",
+        "google.python.link-runtime"
+      ],
+      "wasiExecs": 13,
+      "wasiCached": 1,
+      "wasiBusyMs": 2308,
+      "httpOk": true,
+      "httpStatus": 200,
+      "httpSnippet": "{\"message\":\"Hello from FastAPI on buildpack82!\",\"python\":\"3.12.16\",\"arch\":\"linux/aarch64\"}"
+    },
+    {
+      "label": "go (linux/arm64)",
+      "sampleId": "go",
+      "targetArch": "arm64",
+      "netMode": "none",
+      "ok": true,
+      "bootMs": 176,
+      "totalMs": 12062,
+      "analyzeMs": 438,
+      "detectMs": 1436,
+      "buildMs": 9222,
+      "exportMs": 294,
+      "layers": 7,
+      "compressedBytes": 3450089,
+      "buildpacks": [
+        "google.go.runtime",
+        "google.go.gomod",
+        "google.go.build",
+        "google.utils.label-image"
+      ],
+      "wasiExecs": 9,
+      "wasiCached": 1,
+      "wasiBusyMs": 1631,
+      "httpOk": true,
+      "httpStatus": 200,
+      "httpSnippet": "{ \"service\": \"cloudrun-go\", \"language\": \"Go\", \"go_version\": \"go1.24.3\", \"arch\": \"linux/arm64\", \"stac"
+    }
+  ],
+  "nextjs": {
+    "cold": {
+      "ok": true,
+      "totalMs": 188755,
+      "analyzeMs": 482,
+      "detectMs": 841,
+      "buildMs": 173556,
+      "exportMs": 13276,
+      "compressedBytes": 224047127
+    },
+    "warm": {
+      "ok": true,
+      "totalMs": 52693,
+      "analyzeMs": 436,
+      "detectMs": 754,
+      "buildMs": 37341,
+      "exportMs": 12285,
+      "compressedBytes": 224189702,
+      "httpStatus": 200,
+      "httpSnippet": "{\"message\":\"Hello from Next.js 16 on buildpack82!\",\"node\":\"v22.14.0\",\"arch\":\"linux/arm64\"}"
+    }
+  },
+  "goAmd64": {
+    "label": "go (linux/amd64 Cloud Run)",
+    "sampleId": "go",
+    "targetArch": "amd64",
+    "netMode": "none",
+    "ok": true,
+    "bootMs": 169,
+    "totalMs": 13088,
+    "analyzeMs": 466,
+    "detectMs": 1454,
+    "buildMs": 9708,
+    "exportMs": 383,
+    "layers": 7,
+    "compressedBytes": 3708865,
+    "buildpacks": [
+      "google.go.runtime",
+      "google.go.gomod",
+      "google.go.build",
+      "google.utils.label-image"
+    ],
+    "wasiExecs": 9,
+    "wasiCached": 1,
+    "wasiBusyMs": 1544,
+    "httpOk": false,
+    "httpStatus": null,
+    "httpSnippet": ""
+  },
+  "security": [
+    {
+      "id": "ro-source",
+      "title": "Read-Only Source Mount",
+      "attack": "Write /src/.tamper-probe (simulates .git/hooks poisoning)",
+      "blocked": true,
+      "detail": "Refused with EROFS (touch: cannot touch '/src/.tamper-probe': Read-only file system)"
+    },
+    {
+      "id": "host-fs-isolation",
+      "title": "Host Home & Credential Isolation",
+      "attack": "Read ~/.ssh and ~/.config/gcloud from guest",
+      "blocked": true,
+      "detail": "Isolated inside WebAssembly EROFS rootfs; zero host home/credentials mounted"
+    },
+    {
+      "id": "clean-env",
+      "title": "Clean Guest Environment",
+      "attack": "Inspect guest env for host secrets (BUILDPACK82_HOST_SECRET, AWS/GCP/GitHub tokens)",
+      "blocked": true,
+      "detail": "Zero host process.env variables leaked into build guest"
+    },
+    {
+      "id": "ssrf-imds",
+      "title": "SSRF & GCE Metadata (169.254.169.254) Block",
+      "attack": "TCP/HTTP GET http://169.254.169.254/computeMetadata/v1/ + 127.0.0.1",
+      "blocked": true,
+      "detail": "BLOCKED 169.254.169.254 ConnectionResetError [Errno 104] Connection reset by peer; BLOCKED 127.0.0.1 ConnectionRefusedError [Errno 111] Connection refused"
+    }
+  ]
+}

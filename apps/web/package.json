@@ -1,0 +1,18 @@
+{
+  "name": "@buildpack82/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 4173 --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --port 4173 --host 127.0.0.1"
+  },
+  "dependencies": {
+    "@buildpack82/core": "workspace:*",
+    "unkernel": "file:/home/exedev/.gemini/antigravity-cli/scratch/unoci/cli/node_modules/unkernel"
+  },
+  "devDependencies": {
+    "vite": "^6.4.6"
+  }
+}

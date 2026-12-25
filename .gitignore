@@ -1,0 +1,7 @@
+node_modules/
+dist/
+apps/*/dist/
+data/*.erofs
+data/webnextjs-bin/
+.DS_Store
+*.log
