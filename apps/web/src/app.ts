@@ -24,8 +24,8 @@ import {
   type RunningAppHandle,
 } from "@buildpack82/core";
 
-const WASM_HOST_URL = "http://wasm-host.internal/rpc";
-const CUSTOM_ORDER_TOML = `# google.24 curated builder order with google.nodejs.webnextjs (GOOGLE_WASM_HOST_URL)
+const NEXTJS_SWC_URL = "http://swc-host.internal/rpc";
+const CUSTOM_ORDER_TOML = `# google.24 curated builder order with google.nodejs.webnextjs (X_GOOGLE_NEXTJS_SWC_URL)
 
 [[order]]
   [[order.group]]
@@ -540,7 +540,7 @@ export async function bootLopackDemo(): Promise<void> {
         const res = await engine.detect(cwd, {
           useWasiDetect: true,
           orderToml: "/tmp/cnb-order.toml",
-          env: { GOOGLE_WASM_HOST_URL: WASM_HOST_URL },
+          env: { X_GOOGLE_NEXTJS_SWC_URL: NEXTJS_SWC_URL },
         });
         if (res.rawOutput) {
           await writeOut(res.rawOutput.trim() + "\n");
@@ -551,7 +551,7 @@ export async function bootLopackDemo(): Promise<void> {
         }
         await writeOut(`\n\x1b[1mDetected group (${formatDuration(res.durationMs)}):\x1b[0m\n`);
         for (const bp of res.group) {
-          const mark = bp.id === "google.nodejs.webnextjs" ? " \x1b[32m(GOOGLE_WASM_HOST_URL)\x1b[0m" : "";
+          const mark = bp.id === "google.nodejs.webnextjs" ? " \x1b[32m(X_GOOGLE_NEXTJS_SWC_URL)\x1b[0m" : "";
           await writeOut(`  ${bp.id}@${bp.version}${mark}\n`);
         }
 
@@ -564,16 +564,16 @@ export async function bootLopackDemo(): Promise<void> {
               [
                 "set -e",
                 "mkdir -p /tmp/webnextjs-layers /platform/env",
-                `printf '%s' '${WASM_HOST_URL}' > /platform/env/GOOGLE_WASM_HOST_URL`,
+                `printf '%s' '${NEXTJS_SWC_URL}' > /platform/env/X_GOOGLE_NEXTJS_SWC_URL`,
                 ": > /tmp/webnextjs-layers/plan.toml",
                 "cd /workspace",
-                `CNB_BUILDPACK_DIR=/cnb/buildpacks/google.nodejs.webnextjs/0.0.1 CNB_PLATFORM_DIR=/platform CNB_LAYERS_DIR=/tmp/webnextjs-layers CNB_BP_PLAN_PATH=/tmp/webnextjs-layers/plan.toml CNB_STACK_ID=google.24 GOOGLE_WASM_HOST_URL='${WASM_HOST_URL}' /cnb/buildpacks/google.nodejs.webnextjs/0.0.1/bin/build`,
-                "echo '--- wasm_swc_bridge.toml ---'",
-                "cat /tmp/webnextjs-layers/wasm_swc_bridge.toml",
+                `CNB_BUILDPACK_DIR=/cnb/buildpacks/google.nodejs.webnextjs/0.0.1 CNB_PLATFORM_DIR=/platform CNB_LAYERS_DIR=/tmp/webnextjs-layers CNB_BP_PLAN_PATH=/tmp/webnextjs-layers/plan.toml CNB_STACK_ID=google.24 X_GOOGLE_NEXTJS_SWC_URL='${NEXTJS_SWC_URL}' /cnb/buildpacks/google.nodejs.webnextjs/0.0.1/bin/build`,
+                "echo '--- nextjs_swc_bridge.toml ---'",
+                "cat /tmp/webnextjs-layers/nextjs_swc_bridge.toml",
                 "echo '--- build env ---'",
-                "printf '__INTERNAL_CUSTOM_TURBOPACK_BINDINGS=%s\\n' \"$(cat /tmp/webnextjs-layers/wasm_swc_bridge/env.build/__INTERNAL_CUSTOM_TURBOPACK_BINDINGS.default)\"",
-                "printf 'GOOGLE_WASM_HOST_URL=%s\\n' \"$(cat /tmp/webnextjs-layers/wasm_swc_bridge/env.build/GOOGLE_WASM_HOST_URL.default)\"",
-                "printf 'NEXT_TELEMETRY_DISABLED=%s\\n' \"$(cat /tmp/webnextjs-layers/wasm_swc_bridge/env.build/NEXT_TELEMETRY_DISABLED.default)\"",
+                "printf '__INTERNAL_CUSTOM_TURBOPACK_BINDINGS=%s\\n' \"$(cat /tmp/webnextjs-layers/nextjs_swc_bridge/env.build/__INTERNAL_CUSTOM_TURBOPACK_BINDINGS.default)\"",
+                "printf 'X_GOOGLE_NEXTJS_SWC_URL=%s\\n' \"$(cat /tmp/webnextjs-layers/nextjs_swc_bridge/env.build/X_GOOGLE_NEXTJS_SWC_URL.default)\"",
+                "printf 'NEXT_TELEMETRY_DISABLED=%s\\n' \"$(cat /tmp/webnextjs-layers/nextjs_swc_bridge/env.build/NEXT_TELEMETRY_DISABLED.default)\"",
               ].join(" && "),
             ],
             { user: "user" },
@@ -603,7 +603,7 @@ export async function bootLopackDemo(): Promise<void> {
           useWasiDetect: true,
           useWasiEsbuild: true,
           offlineCache: true,
-          env: { GOOGLE_WASM_HOST_URL: WASM_HOST_URL },
+          env: { X_GOOGLE_NEXTJS_SWC_URL: NEXTJS_SWC_URL },
           hostExportIO: createBrowserHostExportIO(outFs, layerCache),
           onLog: (line) => {
             void writeOut(line + "\n");
